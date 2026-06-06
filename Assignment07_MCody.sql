@@ -302,7 +302,8 @@ Create View vProductInventoriesWithPreviousMonthCounts
 	ProductName,
 	InventoryDate,
 	InventoryCount,
-	PreviousMonthCount = IsNull(Lag(InventoryCount) Over (Order By ProductName, Year(InventoryDate)), 0)
+	PreviousMonthCount = (LAG(InventoryCount, 1, 0) Over (Partition By ProductName Order By Month(InventoryDate)))
+
 From vProductInventories
 Order by ProductName, Cast (InventoryDate as Date);
 go
